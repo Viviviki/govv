@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="card_hint">Appuyez pour ouvrir la recette</string>
+    <string name="app_subtitle">Choisissez une recette</string>
+    <string name="app_small_text">Des plats rapides et savoureux pour chaque jour</string>
+    <string name="app_name">Assistant Culinaire</string>
+    <string name="breakfast">Petit-déjeuner</string>
+    <string name="lunch">Déjeuner</string>
+    <string name="dinner">Dîner</string>
+    <string name="all">Toutes les recettes</string>
+    <string name="select_language">Choisir la langue</string>
+    <string name="lang_en">Anglais</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_ru">Russe</string>
+    <string name="recipe_details">Détails de la recette</string>
+    <string name="back">Retour</string>
+
+    <string name="r1_title">Pancakes moelleux</string>
+    <string name="r1_content">Ingrédients :\n• Farine - 150g\n• Lait - 250ml\n• Œufs - 1 pc.\n• Sucre - 2 c. à s.\n• Levure chimique - 1 c. à c.\n\nÉtapes :\n1. Mélangez la farine, le sucre et la levure chimique dans un bol.\n2. Ajoutez le lait et l\'œuf, fouettez jusqu\'à obtenir une pâte lisse.\n3. Chauffez une poêle à feu moyen, versez la pâte.\n4. Cuisez jusqu\'à l\'apparition de bulles, retournez et cuisez jusqu\'à ce qu\'elle soit dorée.\n5. Servez avec du sirop ou des fruits frais.</string>
+
+    <string name="r2_title">Salade César</string>
+    <string name="r2_content">Ingrédients :\n• Laitue romaine - 1 tête\n• Croûtons - 100g\n• Fromage parmesan - 50g\n• Poulet grillé - 200g (optionnel)\n• Sauce César - au goût\n\nÉtapes :\n1. Lavez et déchirez la laitue en morceaux.\n2. Grillez ou faites frire le poulet si utilisé.\n3. Dans un grand bol, mélangez la laitue, les croûtons, le poulet et le parmesan.\n4. Arrosez de sauce César et mélangez doucement.\n5. Servez immédiatement.</string>
+
+    <string name="r3_title">Saumon au four</string>
+    <string name="r3_content">Ingrédients :\n• Filet de saumon - 300g\n• Citron - 1 pc.\n• Huile d\'olive - 2 c. à s.\n• Herbes fraîches (aneth ou persil) - au goût\n• Sel et poivre - au goût\n\nÉtapes :\n1. Préchauffez le four à 200°C.\n2. Placez le saumon sur une plaque de cuisson recouverte de papier aluminium.\n3. Arrosez d\'huile d\'olive, pressez le jus de citron, assaisonnez de sel, poivre et herbes.\n4. Cuisez au four pendant 15-20 minutes jusqu\'à ce qu\'il soit cuit.\n5. Servez avec des légumes vapeur ou du riz.</string>
+</resources>
