@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="timers_title">Minuteries de cuisson</string>
+    <string name="timer1_label">Préparation des ingrédients</string>
+    <string name="timer2_label">Cuisson au four</string>
+    <string name="timer3_label">Temps de repos</string>
+    <string name="edit_time">Modifier</string>
+
     <string name="card_hint">Appuyez pour ouvrir la recette</string>
     <string name="app_subtitle">Choisissez une recette</string>
     <string name="app_small_text">Des plats rapides et savoureux pour chaque jour</string>

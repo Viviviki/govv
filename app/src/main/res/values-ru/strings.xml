@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="timers_title">Таймеры приготовления</string>
+    <string name="timer1_label">Подготовка ингредиентов</string>
+    <string name="timer2_label">Запекание в духовке</string>
+    <string name="timer3_label">Время отдыха</string>
+    <string name="edit_time">Изменить</string>
     <string name="card_hint">Нажмите, чтобы открыть рецепт</string>
     <string name="app_subtitle">Выберите рецепт</string>
     <string name="app_small_text">Быстрые и вкусные блюда на каждый день</string>

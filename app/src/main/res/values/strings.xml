@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="timers_title">Cooking Timers</string>
+    <string name="timer1_label">Preparing Ingredients</string>
+    <string name="timer2_label">Baking in the Oven</string>
+    <string name="timer3_label">Resting Time</string>
+    <string name="edit_time">Edit</string>
     <string name="card_hint">Tap to open the recipe</string>
     <string name="app_subtitle">Choose a recipe</string>
     <string name="app_small_text">Quick and tasty meals for every day</string>
