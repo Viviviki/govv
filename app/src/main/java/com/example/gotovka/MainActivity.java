@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,18 +20,21 @@ public class MainActivity extends AppCompatActivity {
     private RecipeAdapter adapter;
     private final List<Recipe> allRecipes = new ArrayList<>();
     private final List<Recipe> filteredRecipes = new ArrayList<>();
-    private String currentFilter = "all";
 
     private Button btnAll, btnBreakfast, btnLunch, btnDinner;
     private Button btnEn, btnFr, btnRu;
 
+    private MediaPlayer startupPlayer;
+
     private static final String PREF_NAME = "settings";
     private static final String PREF_LANGUAGE = "app_language";
 
+    // Этот флаг сохраняется даже после recreate()
+    private static boolean isAppJustLaunched = true;
+
     @Override
     protected void attachBaseContext(Context base) {
-        Context context = updateBaseContextLocale(base);
-        super.attachBaseContext(context);
+        super.attachBaseContext(updateBaseContextLocale(base));
     }
 
     private Context updateBaseContextLocale(Context context) {
@@ -39,9 +43,7 @@ public class MainActivity extends AppCompatActivity {
 
         if (lang == null) {
             lang = Locale.getDefault().getLanguage();
-            if (!"en".equals(lang) && !"fr".equals(lang) && !"ru".equals(lang)) {
-                lang = "en";
-            }
+            if (!"en".equals(lang) && !"fr".equals(lang) && !"ru".equals(lang)) lang = "en";
         }
 
         Locale locale = new Locale(lang);
@@ -57,6 +59,13 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // Звук запуска играет ТОЛЬКО при первом запуске приложения
+        // При смене языка (recreate) звук НЕ играет
+        if (isAppJustLaunched) {
+            playStartupSound();
+            isAppJustLaunched = false;
+        }
+
         initRecipes();
         initViews();
         setupFilters();
@@ -65,6 +74,37 @@ public class MainActivity extends AppCompatActivity {
         adapter = new RecipeAdapter(this, filteredRecipes, this::openDetail);
         recyclerView.setAdapter(adapter);
         filterRecipes("all");
+    }
+
+    private void playStartupSound() {
+        try {
+            if (startupPlayer != null) {
+                startupPlayer.release();
+            }
+            startupPlayer = MediaPlayer.create(this, R.raw.startup_sound);
+            if (startupPlayer != null) {
+                startupPlayer.setVolume(0.6f, 0.6f);
+                startupPlayer.start();
+                startupPlayer.setOnCompletionListener(mp -> {
+                    if (mp != null) mp.release();
+                });
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void playTransitionSound() {
+        try {
+            MediaPlayer mp = MediaPlayer.create(this, R.raw.open_sound);
+            if (mp != null) {
+                mp.setVolume(0.7f, 0.7f);
+                mp.start();
+                mp.setOnCompletionListener(MediaPlayer::release);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private void initRecipes() {
@@ -103,13 +143,11 @@ public class MainActivity extends AppCompatActivity {
     private void changeLanguage(String lang) {
         SharedPreferences prefs = getSharedPreferences(PREF_NAME, MODE_PRIVATE);
         prefs.edit().putString(PREF_LANGUAGE, lang).apply();
-        recreate(); // перезапустит с новым языком
+        recreate();   // при recreate звук запуска не сыграет
     }
 
     private void filterRecipes(String filter) {
-        currentFilter = filter;
         filteredRecipes.clear();
-
         if ("all".equals(filter)) {
             filteredRecipes.addAll(allRecipes);
         } else {
@@ -123,9 +161,20 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void openDetail(Recipe recipe) {
+        playTransitionSound();   // звук только при открытии рецепта
+
         Intent intent = new Intent(this, DetailActivity.class);
         intent.putExtra("title_res", recipe.getTitleResId());
         intent.putExtra("content_res", recipe.getContentResId());
         startActivity(intent);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (startupPlayer != null) {
+            startupPlayer.release();
+            startupPlayer = null;
+        }
+        super.onDestroy();
     }
 }
